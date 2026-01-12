@@ -13,9 +13,11 @@ function App() {
   })
   const [inputValue, setInputValue] = useState('')
 
-  // Save todos to localStorage whenever they change (skip initial mount)
+  // Save todos to localStorage whenever they change
   useEffect(() => {
-    if (!isInitialMount.current) {
+    if (isInitialMount.current) {
+      isInitialMount.current = false
+    } else {
       localStorage.setItem('todos', JSON.stringify(todos))
     }
   }, [todos])
